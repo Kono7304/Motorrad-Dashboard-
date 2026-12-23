@@ -1,0 +1,404 @@
+index.html
+
+
+<!DOCTYPE html>
+
+<html lang="de">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+
+<meta name="theme-color" content="#111820">
+
+<title>Mein Motorrad</title>
+
+<style>
+
+* { box-sizing: border-box; }
+
+body {
+
+  margin: 0;
+
+  background: #111820;
+
+  color: white;
+
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+
+  min-height: 100vh;
+
+  display: flex;
+
+  flex-direction: column;
+
+  justify-content: center;
+
+  padding: 18px;
+
+}
+
+header {
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  margin-bottom: 24px;
+
+}
+
+h1 {
+
+  font-size: clamp(20px, 4vw, 30px);
+
+  margin: 0;
+
+  letter-spacing: 2px;
+
+}
+
+.subtitle {
+
+  color: #9eabb8;
+
+  font-size: 12px;
+
+  margin-top: 5px;
+
+}
+
+.settings {
+
+  background: #273441;
+
+  color: white;
+
+  border: 0;
+
+  border-radius: 12px;
+
+  padding: 12px;
+
+  font-size: 22px;
+
+}
+
+.apps {
+
+  display: grid;
+
+  grid-template-columns: repeat(4, 1fr);
+
+  gap: 12px;
+
+  width: 100%;
+
+  max-width: 850px;
+
+  margin: auto;
+
+}
+
+.app {
+
+  text-decoration: none;
+
+  color: white;
+
+  min-height: 125px;
+
+  border-radius: 20px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 12px;
+
+  font-size: 15px;
+
+  font-weight: 600;
+
+  box-shadow: 0 5px 15px #0005;
+
+  border: 1px solid #ffffff20;
+
+}
+
+.app span:first-child {
+
+  font-size: clamp(32px, 6vw, 48px);
+
+}
+
+.maps { background: #245A9A; }
+
+.music { background: #A96820; }
+
+.osmand { background: #287C55; }
+
+.phone { background: #3478C8; }
+
+footer {
+
+  text-align: center;
+
+  color: #71808e;
+
+  font-size: 11px;
+
+  margin-top: 22px;
+
+}
+
+.panel {
+
+  display: none;
+
+  position: fixed;
+
+  inset: 0;
+
+  background: #111820;
+
+  padding: 24px;
+
+  z-index: 5;
+
+  overflow: auto;
+
+}
+
+.panel.open { display: block; }
+
+.panel input {
+
+  display: block;
+
+  width: 100%;
+
+  padding: 12px;
+
+  margin: 7px 0 15px;
+
+  border-radius: 9px;
+
+  border: 1px solid #536273;
+
+  background: #25313d;
+
+  color: white;
+
+  font-size: 15px;
+
+}
+
+.panel label { color: #c6d0da; font-size: 13px; }
+
+.panel button {
+
+  padding: 12px 18px;
+
+  border: 0;
+
+  border-radius: 10px;
+
+  margin: 8px 8px 0 0;
+
+  font-weight: bold;
+
+}
+
+@media (orientation: landscape) {
+
+  body { padding: 12px 28px; }
+
+  header { margin-bottom: 12px; }
+
+  .app { min-height: min(30vh, 145px); }
+
+  footer { margin-top: 12px; }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+  <div>
+
+    <h1>MEIN MOTORRAD</h1>
+
+    <div class="subtitle">Dein persönlicher Schnellstart</div>
+
+  </div>
+
+  <button class="settings" onclick="openSettings()" aria-label="Einstellungen">⚙️</button>
+
+</header>
+
+<main class="apps" id="apps">
+
+  <a class="app maps" id="maps" href="https://www.google.com/maps/">
+
+    <span>🗺️</span><span id="mapsName">Google Maps</span>
+
+  </a>
+
+  <a class="app music" id="music" href="https://music.amazon.de/">
+
+    <span>🎵</span><span id="musicName">Amazon Music</span>
+
+  </a>
+
+  <a class="app osmand" id="osmand" href="https://osmand.net/">
+
+    <span>🧭</span><span id="osmandName">OsmAnd</span>
+
+  </a>
+
+  <a class="app phone" id="phone" href="tel:">
+
+    <span>📞</span><span id="phoneName">Telefon</span>
+
+  </a>
+
+</main>
+
+<footer>Gute Fahrt! · Mein Motorrad-Dashboard</footer>
+
+<section class="panel" id="settingsPanel">
+
+  <h2>⚙️ Einstellungen</h2>
+
+  <p>Hier kannst du später Namen und App-Adressen ändern.</p>
+
+  <label>Google Maps – Adresse</label>
+
+  <input id="mapsUrl" value="https://www.google.com/maps/">
+
+  <label>Amazon Music – Adresse</label>
+
+  <input id="musicUrl" value="https://music.amazon.de/">
+
+  <label>OsmAnd – Adresse</label>
+
+  <input id="osmandUrl" value="https://osmand.net/">
+
+  <label>Telefonnummer (optional)</label>
+
+  <input id="phoneUrl" placeholder="z. B. +491701234567">
+
+  <button onclick="saveSettings()">Speichern</button>
+
+  <button onclick="closeSettings()">Schließen</button>
+
+</section>
+
+<script>
+
+const defaults = {
+
+  maps: "https://www.google.com/maps/",
+
+  music: "https://music.amazon.de/",
+
+  osmand: "https://osmand.net/",
+
+  phone: ""
+
+};
+
+function openSettings() {
+
+  document.getElementById("settingsPanel").classList.add("open");
+
+}
+
+function closeSettings() {
+
+  document.getElementById("settingsPanel").classList.remove("open");
+
+}
+
+function safeUrl(value, fallback) {
+
+  if (!value) return fallback;
+
+  if (/^(https:\/\/|tel:)/i.test(value)) return value;
+
+  return fallback;
+
+}
+
+function saveSettings() {
+
+  const values = {
+
+    maps: safeUrl(document.getElementById("mapsUrl").value, defaults.maps),
+
+    music: safeUrl(document.getElementById("musicUrl").value, defaults.music),
+
+    osmand: safeUrl(document.getElementById("osmandUrl").value, defaults.osmand),
+
+    phone: document.getElementById("phoneUrl").value.trim()
+
+  };
+
+  localStorage.setItem("motorradSettings", JSON.stringify(values));
+
+  applySettings();
+
+  closeSettings();
+
+}
+
+function applySettings() {
+
+  const saved = JSON.parse(
+
+    localStorage.getItem("motorradSettings") || "null"
+
+  ) || defaults;
+
+  document.getElementById("maps").href = saved.maps;
+
+  document.getElementById("music").href = saved.music;
+
+  document.getElementById("osmand").href = saved.osmand;
+
+  document.getElementById("phone").href =
+
+    saved.phone ? "tel:" + saved.phone.replace(/[^\d+]/g, "") : "tel:";
+
+  document.getElementById("mapsUrl").value = saved.maps;
+
+  document.getElementById("musicUrl").value = saved.music;
+
+  document.getElementById("osmandUrl").value = saved.osmand;
+
+  document.getElementById("phoneUrl").value = saved.phone;
+
+}
+
+applySettings();
+
+</script>
+
+</body>
+
+</html>
